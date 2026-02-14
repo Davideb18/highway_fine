@@ -102,7 +102,7 @@ NUMBER OF FINED VEHICLES: 7786
 ---
 
 ## 👨‍💻 Authors
-- **Davide Berno** -
+- **Davide Berno** 
 
 ---
 
