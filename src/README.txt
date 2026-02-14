@@ -1,0 +1,30 @@
+﻿Corso di Laboratorio di Programmazione
+Progetto finale – Tutor autostrade
+
+
+Gruppo nullptr: Marco Marzari, Giovanni Bordignon, Davide Berno
+
+
+--- Lavoro Complessivo ---
+
+
+Marco Marzari - Classe Tutor
+Ho iniziato lo sviluppo della classe Tutor dopo che Davide aveva già implementato la classe Highway. All’inizio mi sono concentrato soprattutto sulla parte progettuale, cercando di capire quali variabili, strutture dati e metodi fossero più adatti al problema.
+Molto importante è stata la scelta delle strutture dati: ho utilizzato una unordered_map per tenere traccia dell’ultimo passaggio di ogni targa e una unordered_set per evitare di multare più volte la stessa targa. Un’altra scelta importante è stata quella di separare l’analisi del comando set_time dalla funzione principale, utilizzando una funzione analizzaSetTime che restituisce il valore di un’enum per indicare i diversi tipi di errore possibili.
+Ho deciso inoltre di usare una funzione pubblica run() per usare il tutor dall’esterno, in modo da mantenere l’incapsulamento ed evitare che alcune operazioni interne (come reset o l’avanzamento del tempo) possano essere modificate direttamente dall’esterno.
+
+
+Dopo la fase progettuale ho iniziato a scrivere il codice, quando il simulatore era quasi completo, così da poter testare subito i metodi. Non ho incontrato grandi difficoltà, a parte la gestione dell’input del comando set_time, per cui ho dovuto usare funzioni come stod, substr e isalpha per mantenere il codice più efficiente e pulito.
+Inizialmente avevo una struct Multa all'interno di Tutor, dove salvavo tutte le informazioni appartenenti alla multa. Alla struct era associata una funzione stampaMulta(), che però trovavo incoerente con la logica del tutor. Perciò ho chiesto a Davide di implementare la classe Multa.
+
+
+Giovanni Bordignon - Simulatore, Veicolo e RandomSim
+Per prima cosa ho iniziato con lo sviluppo della classe “Simulatore”: la classe deputata alla generazione dei file di testo necessari al funzionamento del Tutor. Il progetto si è evoluto partendo da un’ipotesi iniziale di un’architettura a unica classe, che è stata tuttavia rapidamente abbandonata a favore di una scomposizione in più classi. Questa scelta ha portato alla creazione di tre entità distinte: la classe “Veicolo”, atta a rappresentare il singolo veicolo con tutti i parametri necessari; la classe “Simulatore”, avente il ruolo di coordinare la creazione dei veicoli, la logica di movimento e le operazioni su file; infine, la classe “RandomSim”, per la gestione delle generazioni casuali necessarie al progetto.
+Alla classe Veicolo ho in seguito abbinato una piccola struttura, denominata “ProfiloVelocita”, utile per rappresentare i profili di velocità dei veicoli, caratterizzati da coppie di valori di velocità e tempo. Per quanto riguarda l’implementazione tecnica, si è data particolare rilevanza all’efficienza computazionale e alla gestione della memoria. Per esempio, in “RandomSim”, si è scelto di mantenere il generatore e le distribuzioni come membri della classe stessa; questa scelta evita la necessità di procedere ad onerose inizializzazioni ad ogni chiamata, garantendo prestazioni elevate e una migliore qualità nella generazione dei dati. Parallelamente, nel “Simulatore”, si è fatto ricorso all’uso della Move per minimizzare le copie superflue di oggetti complessi e contenitori.
+Le sfide maggiori sono state riscontrate nell’implementazione delle funzioni atte alla generazione dei profili di velocità e nel calcolo dei tempi di passaggio ai varchi. L’attenzione si è focalizzata sull’armonizzazione di questi calcoli con la struttura della rete autostradale, per prevenire discrepanze e assicurare coerenza fra i file prodotti. I test effettuati sugli scenari previsti confermano la stabilità dell’attuale logica di simulazione.
+
+
+Davide Berno - Highway, Multa, Eseguibili e CmakeList
+Mi sono dedicato inizialmente allo sviluppo della struttura di base del progetto, nonché della classe Highway, concentrandomi soprattutto sulla sezione dei controlli per garantire una base solida da implementare. Per la gestione dei dati ho deciso di utilizzare degli std::vector che vengono ordinati subito dopo la lettura tramite il metodo std::sort() questa scelta mi ha permesso di garantire un accesso ai dati con tempo costante O(1) e di validare più facilmente i vari vincoli richiesti dalle specifiche. Mi sono concentrato soprattutto sulla parte delle eccezioni, per la quale ho deciso di implementare classi di errore specifiche per ogni situazione che accettano come parametri dei messaggi dinamici contenenti al loro interno dettagli specifici, permettendo una più veloce sistemazione dei dati in caso di errore.
+Nella fase di integrazione con la parte sviluppata da Marco è emersa la necessità di gestire meglio la parte relativa alle sanzioni. Su sua richiesta ho implementato la classe Multa: inizialmente pensata come una semplice struct interna al Tutor, è diventata in fase di programmazione una parte a sé stante. Questo ci ha permesso di incapsulare il metodo di stampa, rendendo facile una sua futura modifica in fase di implementazione da utenti esterni senza intaccare il codice di funzionamento del sistema Tutor.
+Come ultima parte mi sono dedicato alla stesura del CMakeLists.txt, per il quale ho optato per una struttura modulare: invece di compilare tutto in blocco, ho definito delle librerie statiche separate per ogni componente (Highway, Simulatore, Tutor), collegandole poi agli eseguibili finali. Questa scelta non solo rende il progetto più ordinato, ma facilita la manutenzione e rispetta le dipendenze logiche tra le classi. Infine, per i due eseguibili ho strutturato il codice in modo tale da poter intercettare qualsiasi eccezione lanciata dalle classi utilizzate con un blocco try-catch globale: questo permette di mantenere l'esecuzione sotto controllo, evitando output inaspettati

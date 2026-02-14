@@ -1,0 +1,20 @@
+# Build Directories
+build/
+bin/
+lib/
+cmake-build-debug/
+
+# System Files
+.DS_Store
+.vscode/
+.idea/
+
+# Optimization & Logs
+*.log
+log/
+Run.txt
+Passages.txt
+Data/*.txt
+
+# Exceptions (Keep Highway.txt if it is the base map)
+!Data/Highway.txt
