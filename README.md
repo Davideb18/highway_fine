@@ -102,10 +102,7 @@ NUMBER OF FINED VEHICLES: 7786
 ---
 
 ## 👨‍💻 Authors
-
-- **Davide Berno** - _Lead Developer & Optimization Specialist_
-- Marco Marzari
-- Giovanni Bordignon
+- **Davide Berno** -
 
 ---
 
